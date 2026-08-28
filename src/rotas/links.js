@@ -9,18 +9,27 @@ let proximoId = 1;
 
 // GET /links — lista todos os links.
 router.get("/", (req, res) => {
-  // TODO (Tarefa B): responda com status 200 e o array `links`.
-  res.status(501).json({ erro: "não implementado" });
+  res.status(200).json(links)
 });
 
-// POST /links — cria um link { titulo, url } (ambos TEXTO/string).
+
 router.post("/", (req, res) => {
-  // TODO (Tarefa B):
-  //  1. Leia titulo (texto) e url (texto) de req.body.
-  //  2. Se faltar titulo OU url, responda 400.
-  //  3. Crie { id: proximoId++, titulo, url }, adicione em `links`
-  //     e responda 201 com o link criado.
-  res.status(501).json({ erro: "não implementado" });
+
+  const { titulo, link } = req.body;
+
+  if (!titulo || !link) {
+    return res.status(400).json({ erro: "Título e link são necessários." })
+  }
+
+  const novoLink = {
+    id: proximoId++,
+    titulo,
+    link
+  };
+
+  links.push(novoLink);
+
+  res.status(201).json(novoLink);
 });
 
 module.exports = router;
