@@ -9,7 +9,7 @@ let proximoId = 1;
 
 // GET /links — lista todos os links.
 router.get("/", (req, res) => {
-  res.status(200).json(links)
+  res.status(201).json(links)
 });
 
 
